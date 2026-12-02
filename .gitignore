@@ -1,0 +1,13 @@
+# Release artifacts
+*.zip
+*.[zZ][iI][pP]
+*.xcframework/
+*.xcarchive/
+
+# SwiftPM and Xcode
+.build/
+.swiftpm/
+Package.resolved
+/DerivedData/
+xcuserdata/
+.DS_Store

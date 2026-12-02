@@ -1,0 +1,47 @@
+// swift-tools-version: 5.9
+import PackageDescription
+
+let package = Package(
+    name: "MAS",
+    platforms: [.iOS(.v15)],
+    products: [
+        .library(name: "MASFoundation", targets: ["MASFoundationWrapper"]),
+        .library(name: "MASStorage", targets: ["MASStorage"]),
+        .library(name: "MASProximity", targets: ["MASProximity"]),
+        .library(name: "MASUI", targets: ["MASUI"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/swift-server-community/mqtt-nio", exact: "2.13.0"),
+        .package(url: "https://github.com/apple/swift-nio.git", exact: "2.101.3")
+    ],
+    targets: [
+        .target(
+            name: "MASFoundationWrapper",
+            dependencies: [
+                "MASFoundation",
+                .product(name: "MQTTNIO", package: "mqtt-nio"),
+                .product(name: "NIOCore", package: "swift-nio")
+            ]
+        ),
+        .binaryTarget(
+            name: "MASFoundation",
+            url: "https://github.com/Broadcom/Layer7-Releases-SPM/releases/download/__VERSION__/MASFoundation.xcframework.zip",
+            checksum: "__MASFoundation_CHECKSUM__"
+        ),
+        .binaryTarget(
+            name: "MASStorage",
+            url: "https://github.com/Broadcom/Layer7-Releases-SPM/releases/download/__VERSION__/MASStorage.xcframework.zip",
+            checksum: "__MASStorage_CHECKSUM__"
+        ),
+        .binaryTarget(
+            name: "MASProximity",
+            url: "https://github.com/Broadcom/Layer7-Releases-SPM/releases/download/__VERSION__/MASProximity.xcframework.zip",
+            checksum: "__MASProximity_CHECKSUM__"
+        ),
+        .binaryTarget(
+            name: "MASUI",
+            url: "https://github.com/Broadcom/Layer7-Releases-SPM/releases/download/__VERSION__/MASUI.xcframework.zip",
+            checksum: "__MASUI_CHECKSUM__"
+        )
+    ]
+)
