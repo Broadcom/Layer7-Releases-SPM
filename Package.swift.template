@@ -2,19 +2,20 @@
 import PackageDescription
 
 let package = Package(
-    name: "MAS",
+    name: "Layer7MobileSDK",
     platforms: [.iOS(.v15)],
     products: [
         .library(name: "MASFoundation", targets: ["MASFoundationWrapper"]),
-        .library(name: "MASStorage", targets: ["MASStorage"]),
-        .library(name: "MASProximity", targets: ["MASProximity"]),
-        .library(name: "MASUI", targets: ["MASUI"])
+        .library(name: "MASStorage", targets: ["MASStorageWrapper"]),
+        .library(name: "MASProximity", targets: ["MASProximityWrapper"]),
+        .library(name: "MASUI", targets: ["MASUIWrapper"])
     ],
     dependencies: [
         .package(url: "https://github.com/swift-server-community/mqtt-nio", exact: "2.13.0"),
         .package(url: "https://github.com/apple/swift-nio.git", exact: "2.101.3")
     ],
     targets: [
+        // MARK: - Wrapper Targets
         .target(
             name: "MASFoundationWrapper",
             dependencies: [
@@ -23,6 +24,33 @@ let package = Package(
                 .product(name: "NIOCore", package: "swift-nio")
             ]
         ),
+        .target(
+            name: "MASStorageWrapper",
+            dependencies: [
+                "MASStorage",
+                "MASFoundationWrapper"
+            ],
+            linkerSettings: [
+                .linkedLibrary("sqlite3")
+            ]
+        ),
+        .target(
+            name: "MASProximityWrapper",
+            dependencies: [
+                "MASProximity",
+                "MASFoundationWrapper"
+            ]
+        ),
+        .target(
+            name: "MASUIWrapper",
+            dependencies: [
+                "MASUI",
+                "MASFoundationWrapper",
+                "MASProximityWrapper"
+            ]
+        ),
+
+        // MARK: - Binary Targets
         .binaryTarget(
             name: "MASFoundation",
             url: "https://github.com/Broadcom/Layer7-Releases-SPM/releases/download/__VERSION__/MASFoundation.xcframework.zip",
